@@ -13,6 +13,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { createHash } from 'node:crypto'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(__dirname, '..')
@@ -65,7 +66,7 @@ const CATEGORY_META = {
   'Bancuri cu Moldoveni': { id: 'moldoveni', name: 'Moldoveni', emoji: '🌻', color: '#eab308' },
   'Bancuri cu Olteni': { id: 'olteni', name: 'Olteni', emoji: '🌶️', color: '#f97316' },
   'Bancuri Politice': { id: 'politica', name: 'Politică', emoji: '🏛️', color: '#64748b' },
-  'Bancuri cu Politisti': { id: 'politisti', name: 'Poliţişti', emoji: '👮', color: '#3b82f6' },
+  'Bancuri cu Politisti': { id: 'politisti', name: 'Polițiști', emoji: '👮', color: '#3b82f6' },
   'Bancuri cu Popi': { id: 'popi', name: 'Popi', emoji: '⛪', color: '#a855f7' },
 }
 
@@ -221,6 +222,64 @@ for (const j of jokes) {
   deduped.push(j)
 }
 
+// Categorii noi (2026-12-10) pentru bancurile care stăteau în „Diverse" sau în
+// categoria greșită. Mutările sunt în src-data/categorii.json, cu aceeași cheie ca
+// la corecturi (sha1 al textului original), deci se aplică înainte de corecturi.
+const EXTRA_CATEGORIES = [
+  { id: 'doctori', name: 'Doctori', emoji: '🩺', color: '#10b981' },
+  { id: 'scoala', name: 'Școală', emoji: '🎒', color: '#6366f1' },
+  { id: 'casnicie', name: 'Soț și soție', emoji: '💍', color: '#ec4899' },
+  { id: 'copii', name: 'Copii', emoji: '🧒', color: '#22c55e' },
+  { id: 'natiuni', name: 'Națiuni', emoji: '🌍', color: '#0ea5e9' },
+  { id: 'rai-iad', name: 'Rai și iad', emoji: '😇', color: '#facc15' },
+]
+// „Diverse" și „Deochiate" stau la finalul listei; temele noi intră înaintea lor.
+for (const id of ['diverse', 'deochiate']) {
+  const i = categories.findIndex((c) => c.id === id)
+  if (i >= 0) categories.push(...categories.splice(i, 1))
+}
+for (const c of EXTRA_CATEGORIES) {
+  if (categories.some((x) => x.id === c.id)) continue
+  const at = categories.findIndex((x) => x.id === 'diverse') // noile categorii stau înaintea lui „Diverse"
+  categories.splice(at < 0 ? categories.length : at, 0, { ...c, count: 0 })
+}
+const CAT_FILE = resolve(DATA_DIR, 'categorii.json')
+let moved = 0
+let dropped = 0
+if (existsSync(CAT_FILE)) {
+  const moves = JSON.parse(readFileSync(CAT_FILE, 'utf8')).moves || {}
+  const known = new Set(categories.map((c) => c.id))
+  for (let i = deduped.length - 1; i >= 0; i--) {
+    const j = deduped[i]
+    const c = moves[createHash('sha1').update(j.t).digest('hex')]
+    if (c === 'sterge') {
+      // intrări care nu sunt bancuri (litere la întâmplare, fragmente)
+      deduped.splice(i, 1)
+      dropped++
+    } else if (c && known.has(c) && c !== j.c) {
+      j.c = c
+      moved++
+    }
+  }
+}
+
+// Corecturi de limbă (diacritice + greșeli de scriere), făcute o dată pe toată arhiva
+// (2026-12-09). Cheia e sha1 al textului original al bancului, deci se aplică doar
+// bancului exact pentru care a fost scrisă; bancurile noi rămân neatinse.
+// Originalele: src-data/original/. Generat din work-corectari/ (merge.mjs, merge-cat.mjs).
+const FIX_FILE = resolve(DATA_DIR, 'corectari.json')
+let fixed = 0
+if (existsSync(FIX_FILE)) {
+  const fixes = JSON.parse(readFileSync(FIX_FILE, 'utf8')).fixes || {}
+  for (const j of deduped) {
+    const f = fixes[createHash('sha1').update(j.t).digest('hex')]
+    if (f != null) {
+      j.t = f
+      fixed++
+    }
+  }
+}
+
 // Recompute category counts after de-dup.
 const countById = {}
 for (const j of deduped) countById[j.c] = (countById[j.c] || 0) + 1
@@ -239,6 +298,8 @@ writeFileSync(OUT, JSON.stringify(db))
 const sizeKb = (Buffer.byteLength(JSON.stringify(db)) / 1024).toFixed(0)
 console.log(`✅ ${SOURCES.length} arhivă(e): ${SOURCES.map((p) => p.split(/[\\/]/).pop()).join(', ')}`)
 console.log(`✅ ${jokes.length} bancuri citite, ${removed} duplicate eliminate`)
+console.log(`✅ ${moved} bancuri mutate în altă categorie, ${dropped} intrări care nu sunt bancuri scoase (categorii.json)`)
+console.log(`✅ ${fixed} bancuri cu corecturi de limbă aplicate (corectari.json)`)
 console.log(`✅ ${db.total} bancuri unice în ${db.categories.length} categorii -> jokes.json (${sizeKb} KB)`)
 console.log(
   'Categorii:\n' +

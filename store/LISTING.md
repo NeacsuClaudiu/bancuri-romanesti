@@ -117,3 +117,16 @@ Play Console → Monetize → Products → In-app products → Create:
 - Product ID: **`remove_ads`** (exact așa, e hardcodat în cod)
 - Tip: One-time
 - Preț: **1.99 EUR**
+
+## Note de lansare 1.4 (versionCode 5)
+
+Se lipesc în Play Console → Production → Create new release → Release notes (limba ro-RO).
+
+```
+<ro-RO>
+• Toate cele peste 6.000 de bancuri au fost recitite și corectate: diacritice, greșeli de scriere și texte stricate
+• 6 categorii noi: Doctori, Școală, Soț și soție, Copii, Națiuni, Rai și iad
+• Peste 1.500 de bancuri mutate în categoria potrivită, iar „Diverse” e mult mai ordonat
+• Bancurile de Crăciun și Revelion rămân disponibile până pe 7 ianuarie
+</ro-RO>
+```
