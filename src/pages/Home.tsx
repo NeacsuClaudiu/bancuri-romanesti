@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { Copy, Dices, Flame, Share2, Sparkles, ChevronRight } from 'lucide-react'
-import { allCategories, dailyJoke, featuredJokes, randomJoke, jokeById } from '../data/jokesRepo'
+import { allCategories, dailyJoke, featuredJokes, randomJoke, jokeById, seasonalCategory } from '../data/jokesRepo'
 import { JokeCard } from '../components/JokeCard'
 import { CategoryCard } from '../components/CategoryCard'
 import { useStore } from '../store/useStore'
@@ -20,7 +20,8 @@ export function Home() {
 
   const daily = useMemo(() => dailyJoke(dayKey), [dayKey])
   const featured = useMemo(() => featuredJokes(dayKey, 6), [dayKey])
-  const categories = allCategories()
+  const xmas = seasonalCategory()
+  const categories = xmas ? [xmas, ...allCategories()] : allCategories()
   const recent = useMemo(
     () => history.map((id) => jokeById(id)).filter(Boolean).slice(0, 6) as Joke[],
     [history]
@@ -112,6 +113,21 @@ export function Home() {
         </span>
         <ChevronRight className="text-brand-400" />
       </button>
+
+      {/* Sărbători: banner sezonier (1 dec – 7 ian) */}
+      {xmas && (
+        <Link
+          to={`/categorie/${xmas.id}`}
+          className="relative flex items-center gap-4 overflow-hidden rounded-3xl bg-gradient-to-r from-rose-600 to-emerald-600 p-4 text-white shadow-glow press"
+        >
+          <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/20 text-3xl">🎄</span>
+          <span className="flex-1">
+            <span className="block text-base font-extrabold">Bancuri de Crăciun & Revelion</span>
+            <span className="block text-xs text-white/85">{xmas.count} bancuri de sărbători · doar până pe 7 ianuarie</span>
+          </span>
+          <ChevronRight />
+        </Link>
+      )}
 
       {/* Categories preview */}
       <section>

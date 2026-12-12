@@ -31,7 +31,39 @@ function build(db: JokesDB): Indexed {
     else byCat.set(j.c, [j])
     search.push({ id: j.id, hay: normalize(j.t) })
   }
+  // Categorie sezonieră (virtuală): bancuri de Crăciun & Revelion adunate din toate
+  // categoriile, fără „Deochiate". Bancurile își păstrează categoria originală.
+  const xmas: Joke[] = []
+  for (const { id, hay } of search) {
+    const j = byId.get(id)
+    if (j && j.c !== 'deochiate' && XMAS_RE.test(hay)) xmas.push(j)
+  }
+  // întâi categoriile „cuminți", humorul negru / Ion și Maria la final
+  const rank = (c: string) => ["bula", "diverse", "olteni", "ardeleni", "politisti", "culmi", "blonde", "ion-maria", "alinuta"].indexOf(c) + 1 || 5
+  xmas.sort((a, b) => rank(a.c) - rank(b.c))
+  catById.set(XMAS_ID, { id: XMAS_ID, name: 'Sărbători', emoji: '🎄', color: '#e11d48', count: xmas.length })
+  byCat.set(XMAS_ID, xmas)
   return { db, byId, byCat, catById, search }
+}
+
+const XMAS_ID = 'craciun'
+const XMAS_RE = /\bcraciun|\bmos.(craciun|nicolae)|\brevelion|\banul nou\b|\bcolind/
+
+// Perioada de sărbători: 1 decembrie – 7 ianuarie (sau forțat pentru teste/capturi).
+export function isXmasSeason(now = new Date()): boolean {
+  try {
+    if (localStorage.getItem('bancuri-force-xmas') === '1') return true
+  } catch {
+    /* ignore */
+  }
+  const m = now.getMonth()
+  return m === 11 || (m === 0 && now.getDate() <= 7)
+}
+
+// Categoria sezonieră, doar în perioada de sărbători (altfel undefined).
+export function seasonalCategory(): Category | undefined {
+  if (!cache || !isXmasSeason()) return undefined
+  return cache.catById.get(XMAS_ID)
 }
 
 export async function loadJokes(base = import.meta.env.BASE_URL): Promise<Indexed> {
