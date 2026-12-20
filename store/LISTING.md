@@ -118,6 +118,18 @@ Play Console → Monetize → Products → In-app products → Create:
 - Tip: One-time
 - Preț: **1.99 EUR**
 
+## Note de lansare 1.5 (versionCode 6)
+
+Se lipesc în Play Console → Production → Create new release → Release notes (limba ro-RO).
+
+```
+<ro-RO>
+• Butonul „Distribuie” trimite acum bancul ca imagine frumoasă, direct pe WhatsApp, Facebook sau Instagram
+• Distribuirea merge din nou pe toate telefoanele (înainte unele doar copiau textul)
+• Îți place aplicația? Ne poți da o notă direct din aplicație
+</ro-RO>
+```
+
 ## Note de lansare 1.4 (versionCode 5)
 
 Se lipesc în Play Console → Production → Create new release → Release notes (limba ro-RO).

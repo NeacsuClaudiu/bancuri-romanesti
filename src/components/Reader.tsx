@@ -8,6 +8,7 @@ import { useJokeActions } from '../hooks/useJokeActions'
 import { useSwipe } from '../hooks/useSwipe'
 import { haptic } from '../lib/share'
 import { onJokeRead } from '../lib/admob'
+import { maybeAskReview } from '../lib/review'
 
 export function Reader() {
   const { open, queue, index, title, close, next, prev } = useReader()
@@ -27,6 +28,14 @@ export function Reader() {
       onJokeRead().catch(() => { /* ignore */ })
     }
   }, [open, id, markRead, pushHistory])
+
+  // Când omul închide cititorul după ce a citit destule bancuri: moment bun pentru „Dă o notă".
+  useEffect(() => {
+    if (open) return
+    const st = useStore.getState().stats
+    const t = setTimeout(() => maybeAskReview(st.readCount), 800)
+    return () => clearTimeout(t)
+  }, [open])
 
   // Keyboard navigation (desktop / web).
   useEffect(() => {
