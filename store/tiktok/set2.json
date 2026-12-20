@@ -1,0 +1,52 @@
+[
+  {
+    "id": "j5573", "cat": "🩺 Doctori",
+    "setup": ["Un jurnalist îl întreabă pe directorul unui spital de nebuni cum decid dacă un pacient poate fi externat.", "– Umplem o cadă cu apă și îi dăm o lingură și o cană. Îi cerem să golească cada.", "– A, înțeleg! Un om normal ar lua cana...", "– Nu."],
+    "punch": "– Un om normal ar scoate dopul. Doriți pat lângă geam sau lângă ușă?"
+  },
+  {
+    "id": "j2087", "cat": "🐾 Animale",
+    "setup": ["Un eschimos și un geolog merg prin zăpadă.", "Deodată apare un urs polar.", "Eschimosul își pune repede schiurile.", "– Degeaba! Oricum nu poți fugi mai repede decât ursul!"],
+    "punch": "– Nu trebuie mai repede decât ursul. Doar mai repede decât tine!"
+  },
+  {
+    "id": "j1677", "cat": "🍺 Bețivi",
+    "setup": ["Un bețiv în tramvai. La o frână bruscă, cade în brațele unei doamne.", "Ea îl împinge cât colo.", "Bețivul o măsoară din cap până-n picioare:", "– Urâto!", "– Bețivule!"],
+    "punch": "– Mie mâine îmi trece."
+  },
+  {
+    "id": "j3019", "cat": "😜 Bulă",
+    "setup": ["De ziua soacrei, Bulă vine cu un cadou frumos împachetat... și cu o pușcă.", "– La mulți ani, mamă soacră! V-am adus o pereche de cercei de aur.", "– Mulțumesc, dragul meu! Dar pușca ce-i?"],
+    "punch": "– Păi de găuri în urechi n-aveți nevoie?"
+  },
+  {
+    "id": "j1352", "cat": "🪖 Armată",
+    "setup": ["Examen la Academia de Marină.", "– Ce faci dacă vine un uragan din față?", "– Arunc ancora, domnule comandant!", "– Și dacă vine altul din spate?", "– Arunc încă o ancoră!", "– Și de unde naiba ai atâtea ancore?"],
+    "punch": "– Dar dumneavoastră de unde aveți atâtea uragane?"
+  },
+  {
+    "id": "j1089", "cat": "🏔️ Ardeleni",
+    "setup": ["Doi ardeleni vin cu trenul de la București. Aproape de Cluj:", "– Mă Gheo, cum se zice corect: Cluj sau Cluuuuj?", "– D-apoi... Cluuuuj.", "– Da' de ce, mă?"],
+    "punch": "– Da' cine dracu' te grăbește?"
+  },
+  {
+    "id": "j299", "cat": "🐾 Animale",
+    "setup": ["Două cămile, tată și fiu, stau de vorbă.", "– Tată, de ce avem cocoașă?", "– Ca să ținem apă, că în deșert nu sunt fântâni.", "– Și de ce avem copite așa mari?", "– Ca să nu ne afundăm în nisip."],
+    "punch": "– Atunci ce căutăm noi la grădina zoologică?"
+  },
+  {
+    "id": "j6509", "cat": "⛪ Popi",
+    "setup": ["– Părinte, e adevărat că în rai se joacă tenis?", "– Nu știu, fiule, dar mă interesez.", "A doua zi:", "– Fiule, am o veste bună și una rea. Cea bună: în rai chiar se joacă tenis."],
+    "punch": "– Cea rea: mâine ai meci."
+  },
+  {
+    "id": "j6310", "cat": "👮 Polițiști",
+    "setup": ["Doi polițiști pe stradă. Unul vede o cartelă de telefon pe jos.", "– Ia-o, mă, că poți să dai un telefon cu ea!", "Celălalt o ridică încet...", "...o duce la ureche..."],
+    "punch": "– Alo? Mama?"
+  },
+  {
+    "id": "j1066", "cat": "💍 Soț și soție",
+    "setup": ["Doi îngeri stau de vorbă în cer.", "– Tu cum ai murit?", "– Am aflat că nevasta mă înșală. Am căutat amantul prin toată casa, nu l-am găsit. De nervi, am aruncat frigiderul pe geam și m-a lăsat inima.", "– Da' tu?"],
+    "punch": "– Eu eram în frigider."
+  }
+]
