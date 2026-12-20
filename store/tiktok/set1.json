@@ -1,0 +1,52 @@
+[
+  {
+    "id": "j3181", "cat": "🧒 Bulă",
+    "setup": ["Profesoara îl întreabă pe Bulă ce vrea să se facă.", "– Vreau să fiu miliardar, ca tata!", "– Tatăl tău e miliardar?"],
+    "punch": "– Nu, dar și el visează!"
+  },
+  {
+    "id": "j5008", "cat": "🏫 Școală",
+    "setup": ["Pe holul școlii, un elev plânge.", "– De ce plângi?", "– Nicu mi-a răsturnat plăcinta...", "– Era cu intenție?"],
+    "punch": "– Nu, cu brânză!"
+  },
+  {
+    "id": "j5611", "cat": "🩺 Doctori",
+    "setup": ["Un om la psihiatru:", "– Domnule doctor, uneori am impresia că sunt câine.", "– Și de când aveți impresia asta?"],
+    "punch": "– Păi... de când eram cățel."
+  },
+  {
+    "id": "j5524", "cat": "🩺 Doctori",
+    "setup": ["– Am o veste bună și una rea. Pe care o vreți prima?", "– Pe cea bună.", "– Mai aveți de trăit 72 de ore.", "– Cuuum?! Și care e vestea rea?"],
+    "punch": "– Vă caut de ieri să vă spun asta!"
+  },
+  {
+    "id": "j5553", "cat": "🩺 Doctori",
+    "setup": ["La spitalul de nebuni, toți stau agățați de tavan.", "Vine doctorul: – A venit toamna!", "Toți cad jos, doar doi rămân sus.", "– Nu auziți că a venit toamna?"],
+    "punch": "– Noi suntem conifere!"
+  },
+  {
+    "id": "j4377", "cat": "🏫 Școală",
+    "setup": ["La teză, profesoara către un elev:", "– Sper că nu te-am văzut copiind chiar acum!"],
+    "punch": "– Așa sper și eu, doamna profesoară!"
+  },
+  {
+    "id": "j5216", "cat": "💍 Soț și soție",
+    "setup": ["Soția, nervoasă:", "– Bărbate, dacă mai bei, nu mai vorbesc deloc cu tine!"],
+    "punch": "– Doamne, nu mă ispiti..."
+  },
+  {
+    "id": "j3389", "cat": "💻 IT",
+    "setup": ["Ce au în comun un submarin și Windows-ul?"],
+    "punch": "Amândouă au probleme când deschizi o fereastră."
+  },
+  {
+    "id": "j1166", "cat": "🏔️ Ardeleni",
+    "setup": ["Un ardelean, la piață:", "– Găinile astea-s de-ale noastre sau aduse din străinătate?"],
+    "punch": "– Da' le luați ca să le mâncați sau ca să stați de vorbă cu ele?!"
+  },
+  {
+    "id": "j5274", "cat": "💍 Soț și soție",
+    "setup": ["– Am avut ghinion cu amândouă nevestele...", "– Cum așa?", "– Prima a fugit cu altul...", "– Și a doua?"],
+    "punch": "– N-a fugit..."
+  }
+]
