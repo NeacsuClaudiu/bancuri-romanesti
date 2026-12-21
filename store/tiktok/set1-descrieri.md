@@ -1,6 +1,6 @@
 # TikTok, setul 1: descrieri și program
 
-Cont: **@bancuri_romanesti**. Clipurile sunt în `store/tiktok/set1/` (1080×1920, 12–17 s, fără sunet).
+Cont: **@bancuri_romanesti**. Clipurile sunt în `store/tiktok/set1-v2/` (format nou cu titlu-cârlig, 9–13 s). Pe TikTok, 21–29 dec sunt programate cu v2 și muzica „Funny Polka” (Soul Essence, −10 dB); clipul 01 (20 dec) a ieșit în formatul vechi.
 
 ## Cum postezi
 
