@@ -1,6 +1,6 @@
 # TikTok, setul 2: descrieri și program
 
-Cont: **@bancuri_romanesti**. Clipurile sunt în `store/tiktok/set2/` (1080×1920, fără sunet).
+Cont: **@bancuri_romanesti**. Clipurile sunt în `store/tiktok/set2-v2/` (format nou, cu titlu-cârlig din primul cadru) (1080×1920, fără sunet).
 Bancurile sunt alese să aibă poveste și o poantă bună la final, nu glume de un rând.
 
 ## Program
@@ -9,7 +9,7 @@ Câte unul pe zi, la 20:00, de pe **30 decembrie 2026 până pe 8 ianuarie 2027*
 TikTok Studio programează cu cel mult 10 zile înainte, deci clipurile se pot programa în tranșe: primele pe 20 dec, restul pe la 29 dec.
 
 La fiecare clip am folosit aceleași setări ca la setul 1:
-- muzica „Comedy Corridor” (Finley Reed), la −10 dB, cu fade-out de 1 s;
+- muzica „Funny Polka” (Soul Essence), la −10 dB, cu fade-out de 1 s (înainte: „Comedy Corridor”);
 - coperta e cadrul cu poanta;
 - „Disclose post content” → „Your brand”.
 
